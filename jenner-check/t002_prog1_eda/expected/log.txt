@@ -1,0 +1,361 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* column names in the listing contain blanks */
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /* sample rows standing in for Listings.xls */
+7          DATA WORK.Listings;
+8          	LENGTH Neighbourhood $ 20 'Neighbourhood Group'n $ 20 'Room Type'n $ 20;
+9          	INFILE DATALINES DLM='^' DSD TRUNCOVER;
+10         	INPUT Neighbourhood $ 'Neighbourhood Group'n $ 'Room Type'n $ Price 'Minimum Nights'n
+11         	      'Number Of Reviews'n 'Last Review'n 'Reviews Per Month'n 'Availability 365'n
+12         	      'Calculated Host Listings Count'n Latitude Longitude;
+13         	FORMAT 'Last Review'n date9.;
+14         	INFORMAT 'Last Review'n date9.;
+15         	DATALINES;
+26         ;
+27         RUN;
+NOTE: DATA WORK.LISTINGS
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set WORK.LISTINGS has 10 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29         PROC CONTENTS DATA=WORK.Listings;
+30         RUN;
+NOTE: PROC CONTENTS data=WORK.LISTINGS
+
+31
+32         PROC PRINT DATA=WORK.Listings;
+33         RUN;
+NOTE: PROC PRINT data=WORK.LISTINGS
+
+NOTE: PROC PRINT completed: 10 observations printed, 12 variables
+34
+35         TITLE "Statistical Information";
+36         PROC MEANS DATA=WORK.Listings NMISS MEAN MODE MEDIAN STD;
+37         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+38
+39
+40
+41         /*SUMMARY STATISTICS TABLE*/
+42         ods noproctitle;
+43         ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+44
+45         proc means data=WORK.LISTINGS chartype mean std min max median n nmiss stderr
+46         		var mode range vardef=df q1 q3 qrange qmethod=os;
+47         	var 'Last Review'n 'Reviews Per Month'n 'Availability 365'n
+48         		'Calculated Host Listings Count'n Latitude Longitude 'Minimum Nights'n
+49         		'Number Of Reviews'n Price;
+50         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+51
+52
+53
+54         /*FREQ TABLE*/
+55         proc freq data=WORK.LISTINGS;
+56         	tables Neighbourhood 'Neighbourhood Group'n 'Room Type'n
+57         		'Calculated Host Listings Count'n / plots=(freqplot cumfreqplot);
+58         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+59
+60
+61
+62         /*BAR CHART* for neigbourhood_group, neigbourhood*/
+63         ods graphics / reset width=7in height=5in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=5in, format=SVG).
+64
+65         proc sgplot data=WORK.LISTINGS;
+66         	hbar Neighbourhood /;
+67         	xaxis grid;
+68         run;
+NOTE: PROC SGPLOT data=WORK.LISTINGS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+69
+70         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+71
+72
+73         ods graphics / reset width=7in height=5in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=5in, format=SVG).
+74
+75         proc sgplot data=WORK.LISTINGS;
+76         	hbar 'Neighbourhood Group'n /;
+77         	xaxis grid;
+78         run;
+NOTE: PROC SGPLOT data=WORK.LISTINGS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+79
+80         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+81
+82
+83         /*SCATTER MAP for latitude & longitude*/
+84         ods graphics / reset width=6.4in height=4.8in;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+85
+86         proc sgmap plotdata=WORK.LISTINGS;
+87         	openstreetmap;
+88         	title 'Latitude & Longitude';
+89         	scatter x=Longitude y=Latitude/ markerattrs=(size=7);
+90         run;
+NOTE: PROC SGMAP mapdata=WORK.LISTINGS(none)
+
+NOTE: The OpenStreetMap base map is drawn from 0 of 12 tiles at zoom level 12.
+NOTE: 12 OpenStreetMap tiles are not in the tile cache /home/nonroot/.cache/jenner/map-tiles/openstreetmap, and tiles are not downloaded (JENNER_MAP_TILES=offline or a build without network access); the map is drawn without them.
+NOTE: PROC SGMAP output written to: ./ods_output/sgmap.svg
+91
+92         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+93         title;
+94
+95
+96
+97         /*PIE CHART for Room_type*/
+98         proc template;
+99         	define statgraph SASStudio.Pie;
+100        		begingraph;
+101        		entrytitle "Room Type" / textattrs=(size=14);
+102        		layout region;
+103        		piechart category='Room Type'n / stat=pct;
+104        		endlayout;
+105        		endgraph;
+106        	end;
+107        run;
+NOTE: STATGRAPH 'SASStudio.pie' has been saved to: SASUSER.TEMPLAT
+108
+109        ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+110
+111        proc sgrender template=SASStudio.Pie data=WORK.LISTINGS;
+112        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=SASStudio.pie
+
+NOTE: PROC SGRENDER output written to: ./ods_output/sasstudio.pie.svg
+113
+114        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+115
+116
+117
+118        /*HISTOGRAM for price, min night, num of rev, last rev, rev per month, calculated host lst, availability*/
+119        ods noproctitle;
+120        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+121
+122        /* Graph template to construct combination histogram/boxplot */
+123        proc template;
+124        	define statgraph histobox;
+125        		dynamic AVAR ByVarInfo;
+126        		begingraph;
+127        		entrytitle AVAR ByVarInfo;
+128        		layout lattice / rows=2 columndatarange=union rowgutter=0 rowweights=(0.75
+129        			0.25);
+130        		layout overlay / yaxisopts=(offsetmax=0.1) xaxisopts=(display=none);
+131        		histogram AVAR /;
+132        		endlayout;
+133        		layout overlay /;
+134        		BoxPlot Y=AVAR / orient=horizontal;
+135        		endlayout;
+136        		endlayout;
+137        		endgraph;
+138        	end;
+139        run;
+NOTE: STATGRAPH 'histobox' has been saved to: SASUSER.TEMPLAT
+140
+141        /* Macro to subset data and create a histobox for every by group */
+142        %macro byGroupHistobox(data=, level=, num_level=, byVars=, num_byvars=, avar=);
+143        	%do j=1 %to &num_byvars;
+144        		%let varName&j=%scan(%str(&byVars), &j);
+145        	%end;
+146
+147        	%do i=1 %to &num_level;
+148
+149        		/* Get group variable values */
+150        		data _null_;
+151        			i=&i;
+152        			set &level point=i;
+153
+154        			%do j=1 %to &num_byvars;
+155        				call symputx("x&j", strip(&&varName&j), 'l');
+156        			%end;
+157        			stop;
+158        		run;
+159
+160        		/* Build proc sql where clause */
+161                %let dsid=%sysfunc(open(&data));
+162        		%let whereClause=;
+163
+164        		%do j=1 %to %eval(&num_byvars-1);
+165        			%let varnum=%sysfunc(varnum(&dsid, &&varName&j));
+166
+167        			%if(%sysfunc(vartype(&dsid, &varnum))=C) %then
+168        				%let whereClause=&whereClause.&&varName&j.="&&x&j"%str( and );
+169        			%else
+170        				%let whereClause=&whereClause.&&varName&j.=&&x&j.%str( and );
+171        		%end;
+172        		%let varnum=%sysfunc(varnum(&dsid, &&varName&num_byvars));
+173
+174        		%if(%sysfunc(vartype(&dsid, &varnum))=C) %then
+175        			%let whereClause=&whereClause.&&varName&num_byvars.="&&x&num_byvars";
+176        		%else
+177        			%let whereClause=&whereClause.&&varName&num_byvars.=&&x&num_byvars;
+178        		%let rc=%sysfunc(close(&dsid));
+179
+180        		/* Subset the data set */
+181        		proc sql noprint;
+182        			create table WORK.tempData as select * from &data
+183                    where &whereClause;
+184        		quit;
+185
+186        		/* Build plot group info */
+187                %let groupInfo=;
+188
+189        		%do j=1 %to %eval(&num_byvars-1);
+190        			%let groupInfo=&groupInfo.&&varName&j.=&&x&j%str( );
+191        		%end;
+192        		%let groupInfo=&groupInfo.&&varName&num_byvars.=&&x&num_byvars;
+193
+194        		/* Create histogram/boxplot combo plot */
+195        		proc sgrender data=WORK.tempData template=histobox;
+196        			dynamic AVAR="&avar" ByVarInfo=" (&groupInfo)";
+197        		run;
+198
+199        	%end;
+200        %mend;
+201
+202        proc sgrender data=WORK.LISTINGS template=histobox;
+203        	dynamic AVAR="'Last Review'n" ByVarInfo="";
+204        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+205
+206        proc sgrender data=WORK.LISTINGS template=histobox;
+207        	dynamic AVAR="'Reviews Per Month'n" ByVarInfo="";
+208        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+209
+210        proc sgrender data=WORK.LISTINGS template=histobox;
+211        	dynamic AVAR="'Availability 365'n" ByVarInfo="";
+212        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+213
+214        proc sgrender data=WORK.LISTINGS template=histobox;
+215        	dynamic AVAR="'Calculated Host Listings Count'n" ByVarInfo="";
+216        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+217
+218        proc sgrender data=WORK.LISTINGS template=histobox;
+219        	dynamic AVAR="'Minimum Nights'n" ByVarInfo="";
+220        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+221
+222        proc sgrender data=WORK.LISTINGS template=histobox;
+223        	dynamic AVAR="'Number Of Reviews'n" ByVarInfo="";
+224        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+225
+226        proc sgrender data=WORK.LISTINGS template=histobox;
+227        	dynamic AVAR="Price" ByVarInfo="";
+228        run;
+NOTE: PROC SGRENDER data=WORK.LISTINGS template=histobox
+
+NOTE: PROC SGRENDER output written to: ./ods_output/histobox.svg
+229
+230        proc datasets library=WORK noprint;
+231        	delete tempData;
+232        	run;
+233
+234
+235
+236
+237        /*HISTOGRAM FOR PAIR*/
+238        /*price group by room_type*/
+239        ods graphics / reset width=6.4in height=4.8in imagemap;
+240
+241        proc sgplot data=WORK.LISTINGS;
+NOTE: PROC DATASETS library=WORK
+
+WARNING: The file WORK.TEMPDATA (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+242        	vbox Price / category='Room Type'n;
+243        	yaxis grid;
+244        run;
+NOTE: PROC SGPLOT data=WORK.LISTINGS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+245
+246        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+247
+248
+249
+250        /*price group by neighbourhood_type*/
+251        ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+252
+253        proc sgplot data=WORK.LISTINGS;
+254        	vbox Price / category='Neighbourhood Group'n;
+255        	yaxis grid;
+256        run;
+NOTE: PROC SGPLOT data=WORK.LISTINGS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+257
+258        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+NOTE: ODS plot written: ./ods_output/freq_cumfreq_neighbourhood.svg
+NOTE: ODS plot written: ./ods_output/freq_neighbourhood.svg
+NOTE: ODS plot written: ./ods_output/freq_cumfreq_neighbourhood group.svg
+NOTE: ODS plot written: ./ods_output/freq_neighbourhood group.svg
+NOTE: ODS plot written: ./ods_output/freq_cumfreq_room type.svg
+NOTE: ODS plot written: ./ods_output/freq_room type.svg
+NOTE: ODS plot written: ./ods_output/freq_cumfreq_calculated host listings count.svg
+NOTE: ODS plot written: ./ods_output/freq_calculated host listings count.svg

@@ -1,0 +1,134 @@
+                                                   The Jenner System               06:08 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.LISTINGS          Observations          15
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 06:08:02    Deleted Observations  0
+                          Last Modified        11/30/2026 06:08:02    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_8c3c220b732f4a62ae513130d382b57c/work/e575d57b-4322-4777-aa73-4ebc5e13d569/listings.parquet
+Inode Number       908740
+Access Permission  rw-r--r--
+File Size (bytes)  3686
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                             #    Variable     Type    Len
+
+                                             2    Host Name    Char     20
+                                             1    Name         Char     30
+                                             4    Price        Num       8
+                                             3    Room Type    Char     20
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     2
+
+                             Name                   Host Name    Room Type           Price
+
+                             Cozy flat near park      Anna       Private room          80
+                             Sunny loft               Ben        Entire home/apt      150
+                             Quiet studio             Carl       Entire home |apt     120
+                             Shared dorm bed          Dina       Shared room           25
+                             Garden suite             Eli        Entire home/apt      600
+                             Riverside room           Fay        Private room         300
+                             .                        Gus        Private room          90
+                             Old town attic           Hal        .                     20
+                             Modern condo             Ivy        .                     95
+                             Penthouse view           Jon        .                    400
+                             #NAME                    Kim        Private room          70
+                             Bunk bed hostel          Lee        Shared room          120
+                             Budget single            Max        Private room           0
+                             Family house             Ned        Entire home/apt      250
+                             City center pad          Ola        Private room         110
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     3
+
+                             Name                   Host Name    Room Type           Price
+
+                             Cozy flat near park      Anna       Private room          80
+                             Sunny loft               Ben        Entire home/apt      150
+                             Quiet studio             Carl       Entire home |apt     120
+                             Shared dorm bed          Dina       Shared room           25
+                             Garden suite             Eli        Entire home/apt      600
+                             Riverside room           Fay        Private room         300
+                             Old town attic           Hal        .                     20
+                             Modern condo             Ivy        .                     95
+                             Penthouse view           Jon        .                    400
+                             #NAME                    Kim        Private room          70
+                             Bunk bed hostel          Lee        Shared room          120
+                             Budget single            Max        Private room           0
+                             Family house             Ned        Entire home/apt      250
+                             City center pad          Ola        Private room         110
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     4
+
+                               Name               Host Name    Room Type           Price
+
+                               Garden suite         Eli        Entire home/apt      600
+                               Modern condo         Ivy        .                     95
+                               Old town attic       Hal        .                     20
+                               Penthouse view       Jon        .                    400
+                               Quiet studio         Carl       Entire home |apt     120
+                               Riverside room       Fay        Private room         300
+                               Shared dorm bed      Dina       Shared room           25
+                               Sunny loft           Ben        Entire home/apt      150
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     5
+
+                                   Name              Host Name    Room Type    Price
+
+                                   Modern condo         Ivy           .          95
+                                   Old town attic       Hal           .          20
+                                   Penthouse view       Jon           .         400
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     6
+
+---------------------------------------------- Room Type=Entire home/apt -----------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Price
+
+                           Mean          Median    Lower Quartile    Upper Quartile    Quartile Range
+                   ----------------------------------------------------------------------------------
+                    317.5000000     275.0000000       135.0000000       500.0000000       365.0000000
+                   ----------------------------------------------------------------------------------
+
+
+------------------------------------------------ Room Type=Private room ------------------------------------------------
+
+                                               Analysis Variable : Price
+
+                           Mean          Median    Lower Quartile    Upper Quartile    Quartile Range
+                   ----------------------------------------------------------------------------------
+                    197.5000000     197.5000000        95.0000000       300.0000000       205.0000000
+                   ----------------------------------------------------------------------------------
+
+
+------------------------------------------------ Room Type=Shared room -------------------------------------------------
+
+                                               Analysis Variable : Price
+
+                           Mean          Median    Lower Quartile    Upper Quartile    Quartile Range
+                   ----------------------------------------------------------------------------------
+                     22.5000000      22.5000000        20.0000000        25.0000000         5.0000000
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     7
+
+                                                       PRICE_    PRICE_    PRICE_    PRICE_
+         Obs    Room Type          _TYPE_    _FREQ_     Mean       Q1        Q3      QRange      LB        UB
+
+          1     Entire home/apt      0          4       317.5      135       500       365     -412.5    1047.5
+          2     Private room         0          2       197.5       95       300       205     -212.5     607.5
+          3     Shared room          0          2        22.5       20        25         5       12.5      32.5
+
