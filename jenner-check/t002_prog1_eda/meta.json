@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_prog1_eda",
+  "source_file": "Assignment Prog 1(EDA).sas",
+  "source_blob_sha": "5b2f97a43de6151d08ceb135a5ce2d3c0bc732c5",
+  "source_commit": "6f3e19d13ba5621169e7c1961e52da26a90fae6b",
+  "notes": "EDA script (CONTENTS, MEANS, FREQ, SGPLOT, SGMAP, SGRENDER). PROC IMPORT of Listings.xls replaced by a 10-row inline DATA step with the same column names; analysis and graph code unchanged."
+}

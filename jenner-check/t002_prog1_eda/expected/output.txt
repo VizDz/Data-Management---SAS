@@ -1,0 +1,180 @@
+                                                   The Jenner System               06:08 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.LISTINGS          Observations          10
+                          Member Type          DATA                   Variables             12
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 06:08:12    Deleted Observations  0
+                          Last Modified        11/30/2026 06:08:12    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_c825b699e1824423b5232ea19bcd6cca/work/79bdf2e5-dc78-4266-ba8a-4c04796b43d0/listings.parquet
+Inode Number       908740
+Access Permission  rw-r--r--
+File Size (bytes)  9446
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                        #    Variable                          Type    Len    Format    Informat
+
+                        9    Availability 365                  Num       8
+                       10    Calculated Host Listings Count    Num       8
+                        7    Last Review                       Num       8    DATE9.    DATE9.
+                       11    Latitude                          Num       8
+                       12    Longitude                         Num       8
+                        5    Minimum Nights                    Num       8
+                        1    Neighbourhood                     Char     20
+                        2    Neighbourhood Group               Char     20
+                        6    Number Of Reviews                 Num       8
+                        4    Price                             Num       8
+                        8    Reviews Per Month                 Num       8
+                        3    Room Type                         Char     20
+
+                                                   The Jenner System               06:08 Monday, November 30, 2026     2
+
+                                                                                                  C
+                                                                                                  a
+                                                                                                  l
+                                                                                                  c
+                                                                                                  u
+                                                                                                  l
+                                                                                                  a
+                                                                                                  t
+                                                                                                  e
+                                                                                                  d
+
+                          N                                                                       H
+                          e                                                                       o
+                          i                                       N                  R            s
+                          g                                       u                  e      A     t
+                          h                                       m                  v      v
+                          b                                 M     b                  i      a     L
+             N            o                                 i     e                  e      i     i
+             e            u                                 n     r                  w      l     s
+             i            r                                 i                  L     s      a     t
+             g            h                                 m     O            a            b     i
+             h            o              R                  u     f            s     P      i     n               L
+             b            o              o                  m                  t     e      l     g      L        o
+             o            d              o                        R                  r      i     s      a        n
+             u                           m                  N     e            R            t            t        g
+             r            G                           P     i     v            e     M      y     C      i        i
+             h            r              T            r     g     i            v     o            o      t        t
+   O         o            o              y            i     h     e            i     n      3     u      u        u
+   b         o            u              p            c     t     w            e     t      6     n      d        d
+   s         d            p              e            e     s     s            w     h      5     t      e        e
+
+   1    Bukit Merah    Central    Private room        80    2    10    01JAN2019    0.5    200    1    1.28    103.82
+   2    Geylang        Central    Entire home/apt    150    3    25    15FEB2019    1.2    120    2    1.31    103.89
+   3    Tampines       East       Shared room         35    1     4    03MAR2019    0.3    300    1    1.35    103.94
+   4    Bedok          East       Private room        70    2    12    20APR2019    0.9    180    3    1.32    103.93
+   5    Woodlands      North      Entire home/apt    210    5     2    11MAY2019    0.1    330    1    1.44    103.79
+   6    Yishun         North      Private room        65    2    18    09JUN2019    1.1     90    2    1.43    103.84
+   7    Jurong West    West       Entire home/apt    180    4     7    30JUL2019    0.4    250    1    1.34    103.70
+   8    Clementi       West       Private room        90    2    30    12AUG2019    2.0     60    4    1.31    103.76
+   9    Kallang        Central    Shared room         40    1     9    25SEP2019    0.7    150    1    1.31    103.87
+  10    Queenstown     Central    Entire home/apt    260    7    15    05OCT2019    1.0    210    2    1.29    103.80
+
+                                                Statistical Information            06:08 Monday, November 30, 2026     3
+
+                                                  The MEANS Procedure
+
+       Variable                          N Miss             Mean            Mode           Median         Std Dev
+       ----------------------------------------------------------------------------------------------------------
+       Price                                  0      118.0000000               .       85.0000000      77.3232752
+       Minimum Nights                         0        2.9000000       2.0000000        2.0000000       1.9119507
+       Number Of Reviews                      0       13.2000000               .       11.0000000       8.9789878
+       Last Review                            0    21698.1000000               .    21694.5000000      95.6375682
+       Reviews Per Month                      0        0.8200000               .        0.8000000       0.5513620
+       Availability 365                       0      189.0000000               .      190.0000000      87.7433125
+       Calculated Host Listings Count         0        1.8000000       1.0000000        1.5000000       1.0327956
+       Latitude                               0        1.3380000       1.3100000        1.3150000       0.0551362
+       Longitude                              0      103.8340000               .      103.8300000       0.0757481
+       ----------------------------------------------------------------------------------------------------------
+
+                                                Statistical Information            06:08 Monday, November 30, 2026     4
+
+  Variable                                 Mean       Std Dev        Minimum        Maximum         Median   N  N Miss
+  --------------------------------------------------------------------------------------------------------------------
+  Last Review                     21698.1000000    95.6375682  21550.0000000  21827.0000000  21694.5000000  10       0
+  Reviews Per Month                   0.8200000     0.5513620      0.1000000      2.0000000      0.8000000  10       0
+  Availability 365                  189.0000000    87.7433125     60.0000000    330.0000000    190.0000000  10       0
+  Calculated Host Listings Count      1.8000000     1.0327956      1.0000000      4.0000000      1.5000000  10       0
+  Latitude                            1.3380000     0.0551362      1.2800000      1.4400000      1.3150000  10       0
+  Longitude                         103.8340000     0.0757481    103.7000000    103.9400000    103.8300000  10       0
+  Minimum Nights                      2.9000000     1.9119507      1.0000000      7.0000000      2.0000000  10       0
+  Number Of Reviews                  13.2000000     8.9789878      2.0000000     30.0000000     11.0000000  10       0
+  Price                             118.0000000    77.3232752     35.0000000    260.0000000     85.0000000  10       0
+  --------------------------------------------------------------------------------------------------------------------
+
+ Variable                           Std Error      Variance          Mode         Range  Lower Quartile  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ Last Review                       30.2432545  9146.5444444             .   277.0000000   21611.0000000   21773.0000000
+ Reviews Per Month                  0.1743560     0.3040000             .     1.9000000       0.4000000       1.1000000
+ Availability 365                  27.7468717  7698.8888889             .   270.0000000     120.0000000     250.0000000
+ Calculated Host Listings Count     0.3265986     1.0666667     1.0000000     3.0000000       1.0000000       2.0000000
+ Latitude                           0.0174356     0.0030400     1.3100000     0.1600000       1.3100000       1.3500000
+ Longitude                          0.0239537     0.0057378             .     0.2400000     103.7900000     103.8900000
+ Minimum Nights                     0.6046119     3.6555556     2.0000000     6.0000000       2.0000000       4.0000000
+ Number Of Reviews                  2.8394053    80.6222222             .    28.0000000       7.0000000      18.0000000
+ Price                             24.4517666  5978.8888889             .   225.0000000      65.0000000     180.0000000
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                     Variable                        Quartile Range
+                                     ----------------------------------------------
+                                     Last Review                        162.0000000
+                                     Reviews Per Month                    0.7000000
+                                     Availability 365                   130.0000000
+                                     Calculated Host Listings Count       1.0000000
+                                     Latitude                             0.0400000
+                                     Longitude                            0.1000000
+                                     Minimum Nights                       2.0000000
+                                     Number Of Reviews                   11.0000000
+                                     Price                              115.0000000
+                                     ----------------------------------------------
+
+                                                Statistical Information            06:08 Monday, November 30, 2026     5
+
+                                                                    Cumulative    Cumulative
+                         Neighbourhood    Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         Bedok                    1     10.00            1        10.00
+                         Bukit Merah              1     10.00            2        20.00
+                         Clementi                 1     10.00            3        30.00
+                         Geylang                  1     10.00            4        40.00
+                         Jurong West              1     10.00            5        50.00
+                         Kallang                  1     10.00            6        60.00
+                         Queenstown               1     10.00            7        70.00
+                         Tampines                 1     10.00            8        80.00
+                         Woodlands                1     10.00            9        90.00
+                         Yishun                   1     10.00           10       100.00
+
+                                                                       Cumulative    Cumulative
+                      Neighbourhood Group    Frequency    Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      Central                        4     40.00            4        40.00
+                      East                           2     20.00            6        60.00
+                      North                          2     20.00            8        80.00
+                      West                           2     20.00           10       100.00
+
+                                                                     Cumulative    Cumulative
+                        Room Type          Frequency    Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Entire home/apt            4     40.00            4        40.00
+                        Private room               4     40.00            8        80.00
+                        Shared room                2     20.00           10       100.00
+
+                                                                            Cumulative    Cumulative
+                Calculated Host Listings Count    Frequency    Percent     Frequency      Percent
+                ---------------------------------------------------------------------------------------
+                1                                         5     50.00            5        50.00
+                2                                         3     30.00            8        80.00
+                3                                         1     10.00            9        90.00
+                4                                         1     10.00           10       100.00

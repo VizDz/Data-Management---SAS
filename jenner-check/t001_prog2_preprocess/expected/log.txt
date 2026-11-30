@@ -1,0 +1,263 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* column names in the listing contain blanks */
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /*GET THE DATASET TO LIBRARIES & PRINT THE DATA*/
+7          /* sample rows standing in for Listings.xlsx */
+8          DATA WORK.LISTINGS;
+9          	LENGTH Name $ 30 'Host Name'n $ 20 'Room Type'n $ 20;
+10         	INFILE DATALINES DLM='^' DSD TRUNCOVER;
+11         	INPUT Name $ 'Host Name'n $ 'Room Type'n $ Price;
+12         	DATALINES;
+28         ;
+29         RUN;
+NOTE: DATA WORK.LISTINGS
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set WORK.LISTINGS has 15 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         PROC CONTENTS DATA=WORK.LISTINGS;
+32         RUN;
+NOTE: PROC CONTENTS data=WORK.LISTINGS
+
+33
+34         PROC PRINT DATA=LISTINGS NOOBS;
+35         RUN;
+NOTE: PROC PRINT data=WORK.LISTINGS
+
+NOTE: PROC PRINT completed: 15 observations printed, 4 variables
+36
+37
+38
+39
+40         /*HANDLE INCOMPLETE DATA*/
+41         /*AFTER CHECK ALL FREQ TABLE FOR EVERY ATTRIBUTES, ONLY NAME HAS MISSING DATA*/
+42         PROC SORT DATA= LISTINGS OUT=SORT_LISTINGS;
+43         	BY Name;
+44         RUN;
+NOTE: PROC SORT data=WORK.LISTINGS
+
+NOTE: There were 15 observations read from the data set WORK.LISTINGS.
+NOTE: The data set WORK.SORT_LISTINGS has 15 observations and 4 variables.
+NOTE: PROC SORT statement used.
+45
+46         DATA LISTINGS_1;
+47         SET SORT_LISTINGS;
+48         IF Name = ' ' THEN DELETE;
+49         IF Name = '.' THEN DELETE;
+50         RUN;
+NOTE: DATA WORK.LISTINGS_1
+
+
+NOTE: There were 15 observations read from the data set WORK.SORT_LISTINGS.
+NOTE: The data set WORK.LISTINGS_1 has 14 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52
+53
+54
+55         /*HANDLE NOISY DATA*/
+56         /*NOISY DATA IN HOST NAME, NAME, ROOM_TYPE, PRICE*/
+57         /*REMOVE NOISY DATA IN HOST NAME*/
+58         PROC SORT DATA= LISTINGS_1 OUT=SORT_LISTINGS_1;
+59         	BY 'Host Name'n;
+60         RUN;
+NOTE: PROC SORT data=WORK.LISTINGS_1
+
+NOTE: There were 14 observations read from the data set WORK.LISTINGS_1.
+NOTE: The data set WORK.SORT_LISTINGS_1 has 14 observations and 4 variables.
+NOTE: PROC SORT statement used.
+61
+62         PROC PRINT DATA=SORT_LISTINGS_1 NOOBS;
+63         RUN;
+NOTE: PROC PRINT data=WORK.SORT_LISTINGS_1
+
+NOTE: PROC PRINT completed: 14 observations printed, 4 variables
+64
+65         DATA LISTINGS_2;
+66         SET SORT_LISTINGS_1;
+67         IF _n_ = 1 THEN DELETE;
+68         IF _n_ GE 10 and _n_ LE 117 THEN DELETE;
+69         RUN;
+NOTE: DATA WORK.LISTINGS_2
+
+
+NOTE: There were 14 observations read from the data set WORK.SORT_LISTINGS_1.
+NOTE: The data set WORK.LISTINGS_2 has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71
+72
+73
+74         /*REMOVE NOISY DATA IN NAME*/
+75         PROC SORT DATA= LISTINGS_2 OUT=SORT_LISTINGS_2;
+76         	BY Name;
+77         RUN;
+NOTE: PROC SORT data=WORK.LISTINGS_2
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_2.
+NOTE: The data set WORK.SORT_LISTINGS_2 has 8 observations and 4 variables.
+NOTE: PROC SORT statement used.
+78
+79         PROC PRINT DATA=SORT_LISTINGS_2 NOOBS;
+80         RUN;
+NOTE: PROC PRINT data=WORK.SORT_LISTINGS_2
+
+NOTE: PROC PRINT completed: 8 observations printed, 4 variables
+81
+82         DATA LISTINGS_3;
+83         SET SORT_LISTINGS_2;
+84         Name = COMPRESS(Name,'?');
+85         RUN;
+NOTE: DATA WORK.LISTINGS_3
+
+
+NOTE: There were 8 observations read from the data set WORK.SORT_LISTINGS_2.
+NOTE: The data set WORK.LISTINGS_3 has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87
+88
+89         DATA LISTINGS_4;
+90         SET LISTINGS_3;
+91         IF Name = '' THEN DELETE;
+92         IF Name = '.' THEN DELETE;
+93         IF Name = '!' THEN DELETE;
+94         IF Name = '#' THEN DELETE;
+95         IF Name = '()' THEN DELETE;
+96         IF Name = '+++++' THEN DELETE;
+97         IF Name = ',' THEN DELETE;
+98         IF Name = ',,' THEN DELETE;
+99         IF Name = ',,,' THEN DELETE;
+100        IF Name = '#NAME' THEN DELETE;
+101        IF Name = '-' THEN DELETE;
+102        RUN;
+NOTE: DATA WORK.LISTINGS_4
+
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_3.
+NOTE: The data set WORK.LISTINGS_4 has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104
+105
+106        /*HANDLING NOISY & INCONSISTENT DATA IN ROOM_TYPE*/
+107        /*THIS CODE IN LINE 87- 93 ONLY TO CHECK*/
+108        DATA TOCHECK;
+109        SET LISTINGS_4;
+110        IF 'Room Type'n = '.' THEN OUTPUT TOCHECK;
+111        RUN;
+NOTE: DATA WORK.TOCHECK
+
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_4.
+NOTE: The data set WORK.TOCHECK has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        PROC PRINT DATA=TOCHECK NOOBS;
+114        RUN;
+NOTE: PROC PRINT data=WORK.TOCHECK
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+115
+116        DATA LISTINGS_5;
+117        SET LISTINGS_4;
+118        IF 'Room Type'n = '.' AND Price > 0 AND Price <35 THEN 'Room Type'n = 'Shared room';
+119        IF 'Room Type'n = '.' AND Price >= 35 AND Price <= 120 THEN 'Room Type'n = 'Private room';
+120        IF 'Room Type'n = '.' AND Price > 120 THEN 'Room Type'n = 'Entire home/apt';
+121        IF 'Room Type'n = 'Entire home |apt' THEN 'Room Type'n = 'Entire home/apt';
+122        RUN;
+NOTE: DATA WORK.LISTINGS_5
+
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_4.
+NOTE: The data set WORK.LISTINGS_5 has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+123
+124
+125
+126        /*HANDLING NOISY DATA IN PRICE*/
+127        PROC SORT DATA=LISTINGS_5 OUT=SORT_LISTINGS_3;
+128        	BY 'Room Type'n;
+129        RUN;
+NOTE: PROC SORT data=WORK.LISTINGS_5
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_5.
+NOTE: The data set WORK.SORT_LISTINGS_3 has 8 observations and 4 variables.
+NOTE: PROC SORT statement used.
+130
+131        PROC MEANS DATA=SORT_LISTINGS_3 CHARTYPE MEAN MEDIAN VARDEF=df Q1 Q3 QRANGE
+132        		QMETHOD=OS;
+133        	VAR Price;
+134        	BY 'Room Type'n;
+135        	OUTPUT OUT =PRICE_STAT MEAN(PRICE)=Q1(PRICE)=Q3(PRICE)=QRANGE(PRICE) = /AUTONAME;
+136        RUN;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.PRICE_STAT has 3 observations and 7 variables.
+NOTE: PROC MEANS statement used.
+137
+138        DATA OUTLIER;
+139        SET PRICE_STAT;
+140        LB = PRICE_Q1 - (1.5*PRICE_QRANGE);
+141        UB = PRICE_Q3 + (1.5*PRICE_QRANGE);
+142        RUN;
+NOTE: DATA WORK.OUTLIER
+
+
+NOTE: There were 3 observations read from the data set WORK.PRICE_STAT.
+NOTE: The data set WORK.OUTLIER has 3 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+143
+144        PROC PRINT DATA = OUTLIER;
+145        RUN;
+NOTE: PROC PRINT data=WORK.OUTLIER
+
+NOTE: PROC PRINT completed: 3 observations printed, 9 variables
+146
+147        DATA LISTINGS_6;
+148        SET LISTINGS_5;
+149        IF Price = 0 THEN DELETE;
+150        IF 'Room Type'n = 'Entire home/apt' AND Price > 448.5 THEN Price = 227;
+151        IF 'Room Type'n = 'Private room' AND Price > 175 THEN Price = 108;
+152        IF 'Room Type'n = 'Shared room' AND Price > 86 THEN Price = 65;
+153        RUN;
+NOTE: DATA WORK.LISTINGS_6
+
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_5.
+NOTE: The data set WORK.LISTINGS_6 has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+154
+155        /*SORT DATA FOR FINAL DATASET*/
+156        PROC SORT DATA= LISTINGS_6 OUT=FINAL_LISTINGS;
+157        	BY _ALL_;
+158        RUN;
+NOTE: PROC SORT data=WORK.LISTINGS_6
+
+NOTE: There were 8 observations read from the data set WORK.LISTINGS_6.
+NOTE: The data set WORK.FINAL_LISTINGS has 8 observations and 4 variables.
+NOTE: PROC SORT statement used.
+159
